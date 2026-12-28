@@ -150,6 +150,67 @@
             margin-left: 10px;
         }
 
+        .hablalo_wrap{
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            font-family: 'IBMPlexSans-Bold', sans-serif;
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        span.hablalo_nube,
+        span.hablalo_texto,
+        span.hablalo_pill{
+            font-family: 'IBMPlexSans-Bold', sans-serif;
+        }
+
+        span.hablalo_nube{
+            color: #fff;
+            padding: 8px 6px 12px 10px;
+            background: url(https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/img-nube.png) no-repeat center / 100% 100%;
+        }
+
+        span.hablalo_texto{
+            color: #fff;
+            padding: 0;
+            margin-left: -8px;
+        }
+
+        span.hablalo_pill{
+            padding: 5px 20px;
+            border-radius: 30px;
+        }
+
+        .hablalo_pill_verde{
+            background-color: #2BD67B;
+            color: #0A2A8A;
+        }
+
+        .hablalo_pill_blanco{
+            background-color: #fff;
+            color: #004FEF;
+        }
+
+        @media (max-width:576px){
+            .hablalo_wrap{
+                gap: 6px;
+                font-size: 13px;
+            }
+
+            span.hablalo_nube{
+                padding: 6px 4px 9px 6px;
+            }
+
+            span.hablalo_texto{
+                margin-left: -4px;
+            }
+
+            span.hablalo_pill{
+                padding: 4px 10px;
+            }
+        }
+
     }
 
 @media (max-width:768px){

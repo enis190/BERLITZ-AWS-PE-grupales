@@ -1994,7 +1994,8 @@ html, body {
       line-height: 20px;
       margin-bottom: 30px; } }
 .tyc {
-  background-color: #004FEF;
+  background-color: #00287A;
+  padding-top: 20px;
   padding-bottom: 90px; }
   .tyc .accordion .accordion-item {
     border: 0px;
@@ -2246,7 +2247,7 @@ html, body {
   .seccion_como_logramos .subtitulo {
     letter-spacing: -0.5px; } }
 .seccion_curso {
-  background-color: #7618BE;
+  background-color: #390056;
   padding: 70px 0; }
   .seccion_curso img {
     width: 100%;
@@ -2255,16 +2256,45 @@ html, body {
   .seccion_curso .side {
     padding-top: 20px; }
   .seccion_curso .side_bottom {
-    margin-top: -320px; }
+    margin-top: 0; }
+  @media (min-width: 992px) {
+    .seccion_curso .curso_grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      grid-template-rows: 1fr auto auto 1fr; }
+      .seccion_curso .curso_grid > [class*="col-"] {
+        width: 100%;
+        max-width: none; }
+      .seccion_curso .curso_grid > :nth-child(1) {
+        grid-column: 1;
+        grid-row: 2; }
+      .seccion_curso .curso_grid > :nth-child(2) {
+        grid-column: 2;
+        grid-row: 1 / span 4; }
+      .seccion_curso .curso_grid > :nth-child(3) {
+        grid-column: 1;
+        grid-row: 3; } }
   .seccion_curso h3 {
     font-family: 'IBMPlexSans-Regular';
     color: #ffffff;
-    font-size: 40px;
+    font-size: 35px;
     line-height: 40px;
     margin-bottom: 50px;
     text-align: center; }
     .seccion_curso h3 span {
       font-family: 'IBMPlexSans-BoldItalic'; }
+    .seccion_curso h3 span.titulo_bold {
+      font-family: 'IBMPlexSans-Bold'; }
+    .seccion_curso h3 span.titulo_pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 28px 8px;
+      background-color: #ffffff;
+      color: #3E0066;
+      border-radius: 14px;
+      font-family: 'IBMPlexSans-BoldItalic';
+      font-size: 1.2em;
+      line-height: 1; }
   .seccion_curso .subtitulo {
     font-family: 'IBMPlexSans-Bold';
     color: #ffffff;
@@ -2341,9 +2371,10 @@ html, body {
   color: #fff;
   overflow: hidden;
   white-space: nowrap;
-  padding: 10px 0;
   position: relative;
-  padding-top: 50px; }
+  margin-top: 40px;
+  padding: 32px 0;
+  background-color: #520079; }
   .marquesina::before, .marquesina::after {
     content: "";
     position: absolute;
@@ -2354,22 +2385,22 @@ html, body {
     z-index: 2; }
   .marquesina::before {
     left: 0;
-    background: linear-gradient(to right, #7618BE, transparent); }
+    background: linear-gradient(to right, #520079, transparent); }
   .marquesina::after {
     right: 0;
-    background: linear-gradient(to left, #7618BE, transparent); }
+    background: linear-gradient(to left, #520079, transparent); }
   .marquesina__track {
     display: flex;
     width: max-content;
     animation: scroll 25s linear infinite; }
   .marquesina__content {
     display: flex;
-    gap: 34px;
-    padding-right: 34px; }
+    gap: 60px;
+    padding-right: 60px; }
     .marquesina__content span {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      font-family: 'IBMPlexSans-Bold', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0;
       text-transform: uppercase; }
   .marquesina:hover__track {
     animation-play-state: paused; }
@@ -2387,8 +2418,8 @@ html, body {
 @media (max-width: 768px) {
   .marquesina {
     background-color: #A227E0;
-    padding-top: 15px;
-    padding-bottom: 40px; }
+    margin-top: 20px;
+    padding: 20px 0; }
     .marquesina::before {
       left: 0;
       background: linear-gradient(to right, #A227E0, transparent); }
@@ -2852,6 +2883,44 @@ html, body {
   .barra_inferior_banner2 img {
     width: 113px;
     margin-left: 10px; }
+  .barra_inferior_banner2 .hablalo_wrap {
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-family: 'IBMPlexSans-Bold', sans-serif;
+    font-size: 22px;
+    line-height: 1; }
+  .barra_inferior_banner2 span.hablalo_nube,
+  .barra_inferior_banner2 span.hablalo_texto,
+  .barra_inferior_banner2 span.hablalo_pill {
+    font-family: 'IBMPlexSans-Bold', sans-serif; }
+  .barra_inferior_banner2 span.hablalo_nube {
+    color: #fff;
+    padding: 8px 6px 12px 10px;
+    background: url(https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/img-nube.png) no-repeat center/100% 100%; }
+  .barra_inferior_banner2 span.hablalo_texto {
+    color: #fff;
+    padding: 0;
+    margin-left: -8px; }
+  .barra_inferior_banner2 span.hablalo_pill {
+    padding: 5px 20px;
+    border-radius: 30px; }
+  .barra_inferior_banner2 .hablalo_pill_verde {
+    background-color: #2BD67B;
+    color: #0A2A8A; }
+  .barra_inferior_banner2 .hablalo_pill_blanco {
+    background-color: #fff;
+    color: #004FEF; }
+  @media (max-width: 576px) {
+    .barra_inferior_banner2 .hablalo_wrap {
+      gap: 6px;
+      font-size: 13px; }
+    .barra_inferior_banner2 span.hablalo_nube {
+      padding: 6px 4px 9px 6px; }
+    .barra_inferior_banner2 span.hablalo_texto {
+      margin-left: -4px; }
+    .barra_inferior_banner2 span.hablalo_pill {
+      padding: 4px 10px; } }
 
 @media (max-width: 768px) {
   .barra_inferior_banner2 {
@@ -2897,17 +2966,31 @@ html, body {
     .banner_principal .barra_inferior_banner {
       font-size: 20px; } }
 .seccion_beglobal {
-  background-color: #D9F1FF;
+  background-color: #004FEF;
   overflow: hidden; }
   .seccion_beglobal * {
     box-sizing: border-box; }
   .seccion_beglobal img {
     width: 100%;
-    height: auto; }
+    height: auto;
+    display: block; }
   .seccion_beglobal .container {
     position: relative;
     min-height: 468px;
-    max-width: 860px; }
+    max-width: 860px;
+    padding-top: 40px; }
+    .seccion_beglobal .container > .row {
+      min-height: 428px; }
+  .seccion_beglobal .col_texto,
+  .seccion_beglobal .col_persona {
+    display: flex;
+    flex-direction: column; }
+  .seccion_beglobal .col_texto {
+    justify-content: center;
+    padding-bottom: 40px; }
+  .seccion_beglobal .col_persona {
+    justify-content: flex-end;
+    align-items: center; }
   .seccion_beglobal .lazo_left {
     width: 540px;
     position: absolute;
@@ -2940,8 +3023,39 @@ html, body {
         font-family: 'IBMPlexSans-Bold'; }
     .seccion_beglobal .left_side .hashtag {
       width: 298px; }
+    .seccion_beglobal .left_side .slogan_hablalo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      margin-top: 10px;
+      font-family: 'IBMPlexSans-Bold', sans-serif;
+      font-size: 22px;
+      line-height: 1; }
+      .seccion_beglobal .left_side .slogan_hablalo .fila {
+        display: flex;
+        align-items: center;
+        gap: 10px; }
+      .seccion_beglobal .left_side .slogan_hablalo .hablalo_nube {
+        color: #fff;
+        padding: 8px 6px 12px 10px;
+        background: url(https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/img-nube.png) no-repeat center/100% 100%; }
+      .seccion_beglobal .left_side .slogan_hablalo .hablalo_texto {
+        color: #fff;
+        font-size: 16px; }
+      .seccion_beglobal .left_side .slogan_hablalo .hablalo_pill {
+        padding: 5px 20px;
+        border-radius: 30px;
+        font-size: 18px; }
+      .seccion_beglobal .left_side .slogan_hablalo .hablalo_pill_verde {
+        background-color: #2BD67B;
+        color: #0A2A8A; }
+      .seccion_beglobal .left_side .slogan_hablalo .hablalo_pill_blanco {
+        background-color: #fff;
+        color: #004FEF; }
   .seccion_beglobal .persona {
     max-width: 400px;
+    width: 100%;
     position: relative;
     z-index: 10; }
 
@@ -2953,9 +3067,22 @@ html, body {
     padding-top: 40px;
     padding-bottom: 45px;
     min-height: auto; }
+    .seccion_beglobal .container > .row {
+      min-height: auto; }
+  .seccion_beglobal .col_texto {
+    padding-bottom: 0; }
   .seccion_beglobal .left_side {
     height: auto; }
     .seccion_beglobal .left_side .hashtag {
-      max-width: 184px; } }
+      max-width: 184px; }
+    .seccion_beglobal .left_side .slogan_hablalo {
+      font-size: 17px; }
+      .seccion_beglobal .left_side .slogan_hablalo .fila {
+        gap: 6px; }
+      .seccion_beglobal .left_side .slogan_hablalo .hablalo_texto {
+        font-size: 13px; }
+      .seccion_beglobal .left_side .slogan_hablalo .hablalo_pill {
+        padding: 4px 12px;
+        font-size: 14px; } }
 
 /*# sourceMappingURL=cmln-style.css.map */

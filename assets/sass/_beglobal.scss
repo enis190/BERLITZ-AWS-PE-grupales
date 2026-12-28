@@ -1,5 +1,5 @@
 .seccion_beglobal{
-    background-color: #D9F1FF;
+    background-color: #004FEF;
     overflow: hidden;
 
     *{
@@ -9,13 +9,35 @@
     img{
         width: 100%;
         height: auto;
+        display: block;
     }
 
     .container{
         position: relative;
         min-height: 468px;
         max-width: 860px;
+        padding-top: 40px;
+
+        > .row{
+            min-height: 428px;
+        }
         
+    }
+
+    .col_texto,
+    .col_persona{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .col_texto{
+        justify-content: center;
+        padding-bottom: 40px;
+    }
+
+    .col_persona{
+        justify-content: flex-end;
+        align-items: center;
     }
 
     .lazo_left{
@@ -62,10 +84,55 @@
             width: 298px;
 
         }
+
+        .slogan_hablalo{
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            margin-top: 10px;
+            font-family: 'IBMPlexSans-Bold', sans-serif;
+            font-size: 22px;
+            line-height: 1;
+
+            .fila{
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .hablalo_nube{
+                color: #fff;
+                padding: 8px 6px 12px 10px;
+                background: url(https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/img-nube.png) no-repeat center / 100% 100%;
+            }
+
+            .hablalo_texto{
+                color: #fff;
+                font-size: 16px;
+            }
+
+            .hablalo_pill{
+                padding: 5px 20px;
+                border-radius: 30px;
+                font-size: 18px;
+            }
+
+            .hablalo_pill_verde{
+                background-color: #2BD67B;
+                color: #0A2A8A;
+            }
+
+            .hablalo_pill_blanco{
+                background-color: #fff;
+                color: #004FEF;
+            }
+        }
     }
 
     .persona{
         max-width: 400px;
+        width: 100%;
         position: relative;
         z-index: 10;
     }
@@ -84,10 +151,35 @@
             min-height: auto;
         }
 
+        .container > .row{
+            min-height: auto;
+        }
+
+        .col_texto{
+            padding-bottom: 0;
+        }
+
         .left_side {
             height: auto;
             .hashtag{
                 max-width: 184px;
+            }
+
+            .slogan_hablalo{
+                font-size: 17px;
+
+                .fila{
+                    gap: 6px;
+                }
+
+                .hablalo_texto{
+                    font-size: 13px;
+                }
+
+                .hablalo_pill{
+                    padding: 4px 12px;
+                    font-size: 14px;
+                }
             }
         }
     }
