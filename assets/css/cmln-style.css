@@ -2340,21 +2340,23 @@ html, body {
     margin-top: 0; } }
 @media (max-width: 768px) {
   .seccion_curso {
-    background-image: url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/berlitz-pe-landing-grupales-beneficio-mobile-1.png");
+    background-image: url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/grupal.png");
     background-repeat: no-repeat;
     background-position: center top;
-    padding-top: 200px;
+    background-size: 100% auto;
+    padding-top: calc(70vw + 40px);
     padding-bottom: 0;
     overflow: hidden; }
     .seccion_curso .side {
-      padding-top: 90px; }
+      padding-top: 0; }
     .seccion_curso h3 {
-      font-size: 40px;
-      line-height: 40px;
-      margin-bottom: 30px; }
+      font-size: 32px;
+      line-height: 36px;
+      margin-bottom: 24px; }
     .seccion_curso .subtitulo {
-      font-family: 'IBMPlexSans-Regular';
-      font-size: 24px; }
+      font-family: 'IBMPlexSans-Bold';
+      font-size: 26px;
+      line-height: 30px; }
     .seccion_curso .lista_items article img {
       max-width: 130px; }
     .seccion_curso .lista_items article .texto {
