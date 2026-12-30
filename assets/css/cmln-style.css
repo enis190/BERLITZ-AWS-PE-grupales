@@ -1732,7 +1732,20 @@ html, body {
     right: calc(var(--form-lateral-w) + 20px); }
 
   .c-wsp-container {
-    right: calc(var(--form-lateral-w) + 30px); } }
+    right: calc(var(--form-lateral-w) + 30px); }
+
+  /* Debajo de la columna del formulario (Be Global, TyC, footer): vuelven al borde derecho */
+  body.sin_form_lateral .c-subir,
+  body.sin_form_lateral .c-msj,
+  body.sin_form_lateral .back-top {
+    right: 25px; }
+
+  body.sin_form_lateral .c-wsp,
+  body.sin_form_lateral .c-wsp2 {
+    right: 20px; }
+
+  body.sin_form_lateral .c-wsp-container {
+    right: 30px; } }
 
 @media (min-width: 1600px) {
   :root {

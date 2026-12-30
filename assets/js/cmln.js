@@ -5,6 +5,7 @@ var tel = '955099599';
 $(document).ready(function () {
     $(".jm-loadingpage").fadeOut("slow");
     menuEstatico();
+    botonesFlotantes();
 });
 
 /**HEADER */
@@ -394,3 +395,32 @@ function menuEstatico(){
 }
 
 
+
+
+/**BOTONES FLOTANTES (subir / WhatsApp)
+ * - Ocultos mientras se ve el banner principal.
+ * - Mientras la columna del formulario está al lado, se corren a su izquierda
+ *   (lo hace el CSS); cuando esa columna termina, body.sin_form_lateral los
+ *   devuelve al borde derecho.
+ */
+function botonesFlotantes(){
+    const banner = document.getElementById("banner_top");
+    const layout = document.querySelector(".layout_form");
+    const subir = document.querySelector(".c-subir");
+    if (!subir) return;
+
+    function actualizar(){
+        // visible solo cuando el banner ya salió de la pantalla
+        const bannerFin = banner ? banner.getBoundingClientRect().bottom : 0;
+        subir.classList.toggle("active", bannerFin <= 0);
+
+        // ¿la columna del formulario ya terminó a la altura de los botones?
+        const alturaBotones = window.innerHeight - 90;
+        const layoutFin = layout ? layout.getBoundingClientRect().bottom : 0;
+        document.body.classList.toggle("sin_form_lateral", layoutFin < alturaBotones);
+    }
+
+    actualizar();
+    window.addEventListener("scroll", actualizar, { passive: true });
+    window.addEventListener("resize", actualizar);
+}

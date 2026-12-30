@@ -513,6 +513,21 @@ box-shadow: inset 10px 10px 12px -7px rgba(0,0,0,0);
     .c-wsp-container{
         right: calc(var(--form-lateral-w) + 30px);
     }
+
+    // Debajo de la columna del formulario (Be Global, TyC, footer): vuelven al borde derecho
+    body.sin_form_lateral{
+        .c-subir, .c-msj, .back-top{
+            right: 25px;
+        }
+
+        .c-wsp, .c-wsp2{
+            right: 20px;
+        }
+
+        .c-wsp-container{
+            right: 30px;
+        }
+    }
 }
 
 @media (min-width:1600px){
