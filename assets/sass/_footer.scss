@@ -91,3 +91,10 @@
         padding-bottom: 200px;
     }
 }
+
+// Con el formulario en columna lateral ya no hace falta el espacio inferior
+@media (min-width:1200px){
+    .footer{
+        padding-bottom: 0;
+    }
+}

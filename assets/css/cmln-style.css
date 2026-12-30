@@ -1358,6 +1358,9 @@ html, body {
 @media (min-width: 579px) {
   .footer {
     padding-bottom: 200px; } }
+@media (min-width: 1200px) {
+  .footer {
+    padding-bottom: 0; } }
 .seccion_menu_desktop {
   width: 100%;
   background: #FFFFFF;
@@ -1587,6 +1590,97 @@ html, body {
 /* Extra large devices (large laptops and desktops, 1200px and up) */
 .seccion_formulario.oculto {
   margin-bottom: -400px; }
+
+/* Desktop grande: formulario como columna fija a la derecha */
+@media (min-width: 1200px) {
+  :root {
+    --form-lateral-w: 400px; }
+
+  body {
+    padding-right: var(--form-lateral-w); }
+
+  .seccion_formulario {
+    top: 0;
+    bottom: 0;
+    left: auto;
+    right: 0;
+    width: var(--form-lateral-w);
+    height: 100vh;
+    padding: 30px 25px;
+    background-color: #0A2A8A;
+    display: flex;
+    align-items: center;
+    overflow-y: auto; }
+    .seccion_formulario.oculto {
+      margin-bottom: 0;
+      transform: translateX(100%); }
+    .seccion_formulario .container-fluid,
+    .seccion_formulario .container-fluid .container-lg {
+      padding-left: 0;
+      padding-right: 0;
+      max-width: none; }
+    .seccion_formulario .caja {
+      background-color: #ffffff;
+      border-radius: 36px;
+      padding: 28px 25px; }
+    .seccion_formulario .row > [class*="col-"] {
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 100%; }
+    .seccion_formulario .txt::before {
+      display: none; }
+    .seccion_formulario .txt p.completa {
+      padding-left: 0;
+      font-size: 1.35rem;
+      line-height: 1.25; }
+    .seccion_formulario .txt .tarjeta {
+      max-width: 200px;
+      margin-bottom: 20px; }
+    .seccion_formulario .c-hs-form .form-columns-2 .hs-form-field {
+      width: 100% !important;
+      float: none !important; }
+    .seccion_formulario .c-hs-form .hs-form-field .input {
+      margin-right: 0 !important; }
+    .seccion_formulario .c-hs-form .hs-form-field .input input,
+    .seccion_formulario .c-hs-form .hs-form-field .input select,
+    .seccion_formulario .c-hs-form .hs-form-field .input textarea {
+      border: 1px solid #D0D5DD;
+      padding: 8px 15px; }
+    .seccion_formulario .c-hs-form .hs-fieldtype-text.hs-form-field label,
+    .seccion_formulario .c-hs-form .hs-fieldtype-phonenumber.hs-form-field label {
+      margin-top: 10px;
+      margin-left: 16px; }
+    .seccion_formulario .c-hs-form .hs_pe_tyc_1,
+    .seccion_formulario .c-hs-form .hs_pe_tyc_2 {
+      width: 100%; }
+    .seccion_formulario .c-hs-form .hs-submit {
+      width: 100%;
+      margin-left: 0;
+      padding-top: 15px; }
+      .seccion_formulario .c-hs-form .hs-submit .hs-button {
+        position: relative;
+        margin-top: 0; }
+
+  /* Elementos fijos a la derecha: se corren para no quedar debajo del formulario */
+  .seccion_menu_desktop.menu_estatico {
+    width: auto;
+    right: var(--form-lateral-w); }
+
+  .c-subir,
+  .c-msj,
+  .back-top {
+    right: calc(var(--form-lateral-w) + 25px); }
+
+  .c-wsp,
+  .c-wsp2 {
+    right: calc(var(--form-lateral-w) + 20px); }
+
+  .c-wsp-container {
+    right: calc(var(--form-lateral-w) + 30px); } }
+
+@media (min-width: 1600px) {
+  :root {
+    --form-lateral-w: 470px; } }
 
 @media (max-width: 578px) {
   .seccion_formulario .container-fluid {
@@ -2195,7 +2289,7 @@ html, body {
     top: calc(50% + 70px);
     transform: translateY(-50%);
     z-index: 10;
-    background-image: url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/logramos-vector-left.png"); }
+    /* background-image: url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/logramos-vector-left.png"); */ }
   .seccion_como_logramos .vector_right {
     width: 235px;
     height: 157px;
@@ -2204,7 +2298,7 @@ html, body {
     top: calc(50% + 70px);
     transform: translateY(-50%);
     z-index: 10;
-    background-image: url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/logramos-vector-right.png"); }
+    /* background-image: url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/logramos-vector-right.png"); */ }
   .seccion_como_logramos h2 {
     font-family: 'IBMPlexSans-Bold';
     color: #004FEF;
@@ -3086,5 +3180,285 @@ html, body {
       .seccion_beglobal .left_side .slogan_hablalo .hablalo_pill {
         padding: 4px 12px;
         font-size: 14px; } }
+
+/* ===== Banner principal maquetado (tablet/desktop) =====
+   Todo se mide en cqw (1cqw = 1% del ancho del banner) para que escale
+   igual en cualquier ancho (también con el formulario lateral abierto). */
+.banner_grp {
+    container-type: inline-size;
+    width: 100%;
+    overflow: hidden;
+}
+.banner_grp__lienzo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1427 / 638;
+    background: #390056 url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/fondo-grupal.png") no-repeat center / cover;
+    color: #ffffff;
+}
+.banner_grp__curso {
+    position: absolute;
+    left: 9.7%;
+    top: 3.5%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: 'IBMPlexSans-Regular';
+    font-size: 1.55cqw;
+    line-height: 1;
+    color: #ffffff;
+    z-index: 2;
+}
+.banner_grp__curso strong {
+    font-family: 'IBMPlexSans-Bold';
+    font-weight: normal;
+}
+.banner_grp__pill {
+    display: inline-block;
+    background: #ffffff;
+    color: #3E0066;
+    font-family: 'IBMPlexSans-BoldItalic';
+    font-size: 1.35em;
+    padding: 0.15em 0.55em 0.2em;
+    border-radius: 0.35em;
+}
+/* La foto (con las comillas) va apoyada en el borde inferior del banner */
+.banner_grp__persona {
+    position: absolute;
+    left: 9%;
+    bottom: 0;
+    width: 46%;
+    height: auto;
+    z-index: 1;
+}
+.banner_grp__logo {
+    position: absolute;
+    left: 79.5%;
+    top: 3.6%;
+    width: 8.4%;
+    height: auto;
+    z-index: 2;
+}
+.banner_grp__mensaje {
+    position: absolute;
+    right: 17.8%;
+    top: 15.5%;
+    text-align: right;
+    z-index: 2;
+}
+.banner_grp__slogan {
+    margin: 0;
+    font-family: 'IBMPlexSans-Bold';
+    font-weight: normal;
+    font-size: 7.3cqw;
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    padding-bottom: 0.25em;
+    border-bottom: 0.12cqw solid rgba(255, 255, 255, 0.45);
+}
+.banner_grp__slogan span {
+    display: block;
+}
+.banner_grp__slogan .banner_grp__verde {
+    color: #3CDF86;
+}
+.banner_grp__tagline {
+    margin: 1.2cqw 0 0;
+    font-family: 'IBMPlexSans-Medium';
+    font-size: 1.75cqw;
+    line-height: 1.25;
+    color: #ffffff;
+}
+.banner_grp__tagline strong {
+    font-family: 'IBMPlexSans-Bold';
+    font-weight: normal;
+}
+.banner_grp__ingles {
+    display: inline-block;
+    background: #3CDF86;
+    color: #004FEF;
+    font-family: 'IBMPlexSans-BoldItalic';
+    padding: 0 0.4em 0.05em;
+    border-radius: 1em;
+    line-height: 1.2;
+}
+
+/* ===== Banner principal maquetado (mobile) ===== */
+.banner_grp_mob {
+    container-type: inline-size;
+    width: 100%;
+    overflow: hidden;
+}
+.banner_grp_mob__lienzo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 348 / 617;
+    background: #390056 url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/fondo-grupal.png") no-repeat 22% center / cover;
+    color: #ffffff;
+}
+.banner_grp_mob__curso {
+    position: absolute;
+    right: 8%;
+    top: 9%;
+    margin: 0;
+    text-align: right;
+    font-family: 'IBMPlexSans-Regular';
+    font-size: 4.6cqw;
+    line-height: 1.2;
+    color: #ffffff;
+    z-index: 2;
+}
+.banner_grp_mob__curso em {
+    font-family: 'IBMPlexSans-BoldItalic';
+    font-style: normal;
+}
+.banner_grp_mob__curso strong {
+    font-family: 'IBMPlexSans-SemiBold';
+    font-weight: normal;
+}
+.banner_grp_mob__curso .banner_grp__pill {
+    display: table;
+    margin: 1.2cqw 0 0 auto;
+    font-size: 1.3em;
+    padding: 0.05em 0.45em 0.1em;
+}
+.banner_grp_mob__slogan {
+    position: absolute;
+    right: 7.5%;
+    top: 24.5%;
+    text-align: right;
+    font-size: 14.8cqw;
+    line-height: 0.86;
+    border-bottom: 0;
+    padding-bottom: 0;
+    z-index: 2;
+}
+.banner_grp_mob__persona {
+    left: -22%;
+    bottom: 0;
+    width: 112%;
+}
+.banner_grp_mob__tagline {
+    position: absolute;
+    right: 8%;
+    top: 61%;
+    margin: 0;
+    padding-top: 2.5cqw;
+    border-top: 0.4cqw solid rgba(255, 255, 255, 0.45);
+    min-width: 23%;
+    text-align: right;
+    font-size: 4.2cqw;
+    line-height: 1.2;
+    z-index: 2;
+}
+
+/* Header en celular: sin fondo, encima del banner; logo a la izquierda y
+   las 3 líneas del menú a la derecha, fijas para que bajen con el scroll */
+@media (max-width: 767px) {
+    .header {
+        position: absolute;
+        background-color: transparent;
+    }
+    .header .container {
+        margin-top: 0 !important;
+        padding-top: 18px;
+    }
+    .header .header_logo_mob {
+        width: 100px;
+        max-width: 100%;
+    }
+    .header .call .btn-menu span {
+        display: none;
+    }
+    .header .c-container .call .btn-menu,
+    .header .call .btn-menu {
+        position: fixed;
+        top: 12px;
+        right: 15px;
+        width: 44px;
+        height: 44px;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        background-color: #3E0066;
+        border-radius: 50%;
+        font-size: 1.4rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+}
+
+/* Botón "Inicia hoy" (lleva al formulario) */
+.btn_inicia_hoy {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    top: 85.5%;
+    width: 52%;
+    aspect-ratio: 607 / 190;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3cqw;
+    background: url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/btn-4.png") no-repeat center / 100% 100%;
+    color: #ffffff;
+    font-family: 'IBMPlexSans-SemiBold';
+    font-size: 5.8cqw;
+    line-height: 1;
+    text-decoration: none;
+    z-index: 3;
+}
+.btn_inicia_hoy:hover,
+.btn_inicia_hoy:focus {
+    color: #ffffff;
+    text-decoration: none;
+}
+.btn_inicia_hoy__flecha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 6.5cqw;
+    height: 6.5cqw;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #FF5A3C;
+}
+.btn_inicia_hoy__flecha svg {
+    width: 70%;
+    height: 70%;
+    animation: banner_flecha 1.2s ease-in-out infinite;
+}
+
+/* ===== Animaciones continuas del banner =====
+   La entrada usa las clases .reveal (reveal_on_load); aquí van los movimientos
+   que siguen después: pulso en "inglés", latido del botón y flecha. */
+@keyframes banner_pulso {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(60, 223, 134, 0.6); }
+    50%      { box-shadow: 0 0 0 0.35em rgba(60, 223, 134, 0); }
+}
+@keyframes banner_flecha {
+    0%, 100% { transform: translateX(-12%); }
+    50%      { transform: translateX(14%); }
+}
+@keyframes banner_latido {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+}
+.banner_grp__ingles {
+    animation: banner_pulso 2.4s ease-in-out 2s infinite;
+}
+/* el latido empieza cuando ya terminó la entrada (reveal_scale_4) */
+.btn_inicia_hoy.is_visible {
+    animation: banner_latido 2.5s ease-in-out 2.2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .banner_grp *,
+    .banner_grp_mob * {
+        animation: none !important;
+    }
+}
 
 /*# sourceMappingURL=cmln-style.css.map */

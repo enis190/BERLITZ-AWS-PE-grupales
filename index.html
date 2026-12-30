@@ -32,7 +32,7 @@
     <link href="assets/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/revolution/navigation.min.css">
     <link rel="stylesheet" href="assets/css/revolution/settings.min.css">
-    <link rel="stylesheet" href="assets/css/cmln-style.css?v=202610">
+    <link rel="stylesheet" href="assets/css/cmln-style.css?v=202612">
     <link rel="stylesheet" href="assets/css/animacion.css">
     <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.5.1/css/all.css">
     <link rel="stylesheet" href="assets/fontawesome-free-7.2.0-web/css/all.css">
@@ -163,15 +163,75 @@
 
 
     <!-- Banner Principal -->
-    <div class="container-fluid">
+    <div class="container-fluid" id="banner_top">
         <div class="row">
             <div class="col-md-12" style="padding:0px">
-                <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/banner-grupal-desk-pe.png"
-                    alt="" class="img-fluid d-none d-md-block" style="width: 100%;">
-                <a href="#form_principal">
-                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/banner-mob-pe.png"
-                        alt="" class="img-fluid d-block d-md-none w-100" style="margin-top: 30px;">
-                </a>
+                <!-- Banner principal maquetado (tablet/desktop) -->
+                <section class="banner_grp d-none d-md-block">
+                    <div class="banner_grp__lienzo">
+                        <h1 class="banner_grp__curso reveal reveal_on_load reveal_up_1">
+                            Curso <strong>conversacional</strong>
+                            <span class="banner_grp__pill">Grupal</span>
+                        </h1>
+
+                        <img class="banner_grp__persona reveal reveal_on_load reveal_left_1"
+                            src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/hombre-img.png"
+                            alt="Alumno de Berlitz en clase grupal">
+
+                        <img class="banner_grp__logo reveal reveal_on_load reveal_up_2"
+                            src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/logo-Berlitz.png"
+                            alt="Berlitz">
+
+                        <div class="banner_grp__mensaje">
+                            <h2 class="banner_grp__slogan">
+                                <span class="reveal reveal_on_load reveal_right_2">Speak.</span>
+                                <span class="banner_grp__verde reveal reveal_on_load reveal_right_3">Flow.</span>
+                                <span class="reveal reveal_on_load reveal_right_4">Grow.</span>
+                            </h2>
+                            <p class="banner_grp__tagline reveal reveal_on_load reveal_down_5">
+                                Tu <span class="banner_grp__ingles">inglés.</span><br>
+                                <strong>fluye</strong> • Tú creces.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Banner principal maquetado (mobile) -->
+                <section class="banner_grp_mob d-block d-md-none">
+                    <div class="banner_grp_mob__lienzo">
+                        <h1 class="banner_grp_mob__curso reveal reveal_on_load reveal_up_1">
+                            Curso de <em>Inglés</em> <strong>conversacional</strong>
+                            <span class="banner_grp__pill">Grupal</span>
+                        </h1>
+
+                        <h2 class="banner_grp__slogan banner_grp_mob__slogan">
+                            <span class="reveal reveal_on_load reveal_right_2">Speak.</span>
+                            <span class="banner_grp__verde reveal reveal_on_load reveal_right_3">Flow.</span>
+                            <span class="reveal reveal_on_load reveal_right_4">Grow.</span>
+                        </h2>
+
+                        <img class="banner_grp__persona banner_grp_mob__persona reveal reveal_on_load reveal_left_1"
+                            src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/hombre-img.png"
+                            alt="Alumno de Berlitz en clase grupal">
+
+                        <p class="banner_grp__tagline banner_grp_mob__tagline reveal reveal_on_load reveal_right_5">
+                            Tu <span class="banner_grp__ingles">inglés.</span><br>
+                            <strong>fluye.</strong><br>
+                            Tú creces.
+                        </p>
+
+                        <a class="btn_inicia_hoy reveal reveal_on_load reveal_scale_4"
+                            href="javascript:click_section('seccion_formulario')">
+                            <span>Inicia hoy</span>
+                            <span class="btn_inicia_hoy__flecha">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor"
+                                        stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                </section>
             </div>
         </div>
     </div>
@@ -411,10 +471,9 @@
         <div class="container mt-4">
             <div class="row">
                 <div class="col-4 col-md-2 logo d-block d-sm-none">
-                    <picture>
-                        <source srcset="assets/img/berlitz-logo.png" type="image/png">
-                        <img class="img-fluid" data-src="assets/img/berlitz-logo.png" loading="lazy">
-                    </picture>
+                    <img class="img-fluid header_logo_mob"
+                        src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/logo-Berlitz.png"
+                        alt="Berlitz">
                 </div>
                 <div class="col-md-5 offset-md-3 call">
 
