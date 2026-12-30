@@ -1,0 +1,46 @@
+
+// ===== Estilos que estaban inline en index.html =====
+/* Columna del banner principal sin padding */
+#banner_top > .row > .col-md-12 {
+    padding: 0;
+}
+/* Fondo de la barra "Háblalo con el #métodoBerlitz" */
+.barra_inferior_banner2 {
+    background-color: #004FEF;
+}
+/* Botón fijo de WhatsApp (solo en celular) */
+@media (min-width: 601px) {
+    .btn-fixed-call {
+        display: none !important;
+    }
+}
+@media only screen and (max-width: 600px) {
+    .btn-fixed-call a .txt {
+        padding-right: 52px !important;
+        position: relative;
+        color: #FFFFFF !important;
+    }
+    .btn-fixed-call .txt .ico-wsp {
+        display: flex !important;
+    }
+}
+.btn-fixed-call .txt .ico-wsp {
+    background-color: #26A73A;
+    padding: 0;
+    border-radius: 50%;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+}
+.btn-fixed-call .txt .ico-wsp svg {
+    display: block;
+}
+.btn-fixed-call a .img .off .cont-off {
+    background-color: #26A73A !important;
+}

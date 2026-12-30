@@ -1033,6 +1033,11 @@ html, body {
   margin: 0;
   overflow-x: hidden; }
 
+/* clip recorta igual que hidden pero no rompe position: sticky (formulario lateral) */
+@supports (overflow-x: clip) {
+  html, body {
+    overflow-x: clip; } }
+
 /* =========================
    REVEAL BASE
 ========================= */
@@ -1591,81 +1596,132 @@ html, body {
 .seccion_formulario.oculto {
   margin-bottom: -400px; }
 
-/* Desktop grande: formulario como columna fija a la derecha */
+/* Desktop grande: el formulario es una columna a la derecha que empieza
+   debajo del menú (banner, barra y menú van a todo el ancho).
+   Estilo limpio (ref. fireworkglassstudio): sin caja, sobre fondo blanco,
+   etiquetas arriba de cada campo; se queda pegado al hacer scroll. */
 @media (min-width: 1200px) {
   :root {
-    --form-lateral-w: 400px; }
+    --form-lateral-w: 400px;
+    --menu-fijo-h: 70px; }
 
-  body {
-    padding-right: var(--form-lateral-w); }
+  .layout_form {
+    display: flex;
+    align-items: flex-start;
+    background-color: #ffffff; }
+  .layout_form__main {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    background-color: #ffffff; }
 
   .seccion_formulario {
-    top: 0;
-    bottom: 0;
+    order: 2;
+    flex: 0 0 var(--form-lateral-w);
+    position: sticky;
+    top: calc(var(--menu-fijo-h) + 10px);
+    bottom: auto;
     left: auto;
-    right: 0;
+    right: auto;
     width: var(--form-lateral-w);
-    height: 100vh;
-    padding: 30px 25px;
-    background-color: #0A2A8A;
+    height: calc(100vh - var(--menu-fijo-h) - 10px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: clamp(12px, 3vh, 40px) 30px;
+    background-color: #ffffff;
     display: flex;
-    align-items: center;
-    overflow-y: auto; }
+    flex-direction: column; }
+    .seccion_formulario::-webkit-scrollbar {
+      display: none; }
     .seccion_formulario.oculto {
       margin-bottom: 0;
-      transform: translateX(100%); }
+      opacity: 0;
+      pointer-events: none; }
     .seccion_formulario .container-fluid,
     .seccion_formulario .container-fluid .container-lg {
       padding-left: 0;
       padding-right: 0;
-      max-width: none; }
+      max-width: none;
+      width: 100%; }
+    .seccion_formulario > .container-fluid {
+      margin-top: auto;
+      margin-bottom: auto; }
     .seccion_formulario .caja {
-      background-color: #ffffff;
-      border-radius: 36px;
-      padding: 28px 25px; }
+      background-color: transparent;
+      border-radius: 0;
+      padding: 0; }
     .seccion_formulario .row > [class*="col-"] {
       flex: 0 0 100%;
       width: 100%;
-      max-width: 100%; }
+      max-width: 100%;
+      padding-left: 0;
+      padding-right: 0; }
+    .seccion_formulario .row {
+      margin-left: 0;
+      margin-right: 0; }
     .seccion_formulario .txt::before {
       display: none; }
     .seccion_formulario .txt p.completa {
       padding-left: 0;
-      font-size: 1.35rem;
-      line-height: 1.25; }
+      font-size: clamp(1.1rem, 2.6vh, 1.6rem);
+      line-height: 1.2;
+      margin-bottom: clamp(6px, 1.5vh, 18px); }
     .seccion_formulario .txt .tarjeta {
-      max-width: 200px;
-      margin-bottom: 20px; }
+      max-width: clamp(130px, 19vh, 200px);
+      margin-bottom: clamp(8px, 2.2vh, 26px);
+      padding-bottom: clamp(8px, 2vh, 22px);
+      border-bottom: 1px solid rgba(0, 40, 122, 0.15); }
     .seccion_formulario .c-hs-form .form-columns-2 .hs-form-field {
       width: 100% !important;
       float: none !important; }
+    .seccion_formulario .c-hs-form .hs-form-field {
+      margin-bottom: clamp(8px, 2vh, 22px); }
     .seccion_formulario .c-hs-form .hs-form-field .input {
       margin-right: 0 !important; }
-    .seccion_formulario .c-hs-form .hs-form-field .input input,
+    .seccion_formulario .c-hs-form .hs-fieldtype-text.hs-form-field label,
+    .seccion_formulario .c-hs-form .hs-fieldtype-phonenumber.hs-form-field label,
+    .seccion_formulario .c-hs-form .hs-fieldtype-select.hs-form-field > label {
+      position: static;
+      display: block;
+      margin: 0 0 6px;
+      font-family: 'IBMPlexSans-SemiBold';
+      font-size: 14px;
+      line-height: 1.2;
+      color: #00287A; }
+    .seccion_formulario .c-hs-form .hs-form-field .input input:not([type="checkbox"]),
     .seccion_formulario .c-hs-form .hs-form-field .input select,
     .seccion_formulario .c-hs-form .hs-form-field .input textarea {
-      border: 1px solid #D0D5DD;
-      padding: 8px 15px; }
-    .seccion_formulario .c-hs-form .hs-fieldtype-text.hs-form-field label,
-    .seccion_formulario .c-hs-form .hs-fieldtype-phonenumber.hs-form-field label {
-      margin-top: 10px;
-      margin-left: 16px; }
+      background-color: #ffffff;
+      border: 1px solid rgba(0, 40, 122, 0.2);
+      border-radius: 4px;
+      padding: clamp(5px, 1.2vh, 13px) 12px;
+      font-size: clamp(14px, 1.8vh, 17px);
+      line-height: 1.25;
+      color: #00287A;
+      transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; }
+    .seccion_formulario .c-hs-form .hs-form-field .input input:not([type="checkbox"]):focus,
+    .seccion_formulario .c-hs-form .hs-form-field .input select:focus,
+    .seccion_formulario .c-hs-form .hs-form-field .input textarea:focus {
+      border-color: #004FEF;
+      box-shadow: 0 0 0 3px rgba(0, 79, 239, 0.12);
+      outline: 0; }
     .seccion_formulario .c-hs-form .hs_pe_tyc_1,
     .seccion_formulario .c-hs-form .hs_pe_tyc_2 {
       width: 100%; }
     .seccion_formulario .c-hs-form .hs-submit {
       width: 100%;
       margin-left: 0;
-      padding-top: 15px; }
+      padding-top: clamp(4px, 1.6vh, 18px); }
       .seccion_formulario .c-hs-form .hs-submit .hs-button {
         position: relative;
-        margin-top: 0; }
+        margin-top: 0;
+        border-radius: 50px;
+        font-size: 16px;
+        box-shadow: none;
+        padding-top: clamp(8px, 1.5vh, 15px);
+        padding-bottom: clamp(8px, 1.5vh, 15px); }
 
-  /* Elementos fijos a la derecha: se corren para no quedar debajo del formulario */
-  .seccion_menu_desktop.menu_estatico {
-    width: auto;
-    right: var(--form-lateral-w); }
-
+  /* Botones flotantes a la derecha: se corren para no quedar sobre el formulario */
   .c-subir,
   .c-msj,
   .back-top {
@@ -3459,6 +3515,52 @@ html, body {
     .banner_grp_mob * {
         animation: none !important;
     }
+}
+
+/* ===== Estilos que estaban inline en index.html ===== */
+/* Columna del banner principal sin padding */
+#banner_top > .row > .col-md-12 {
+    padding: 0;
+}
+/* Fondo de la barra "Háblalo con el #métodoBerlitz" */
+.barra_inferior_banner2 {
+    background-color: #004FEF;
+}
+/* Botón fijo de WhatsApp (solo en celular) */
+@media (min-width: 601px) {
+    .btn-fixed-call {
+        display: none !important;
+    }
+}
+@media only screen and (max-width: 600px) {
+    .btn-fixed-call a .txt {
+        padding-right: 52px !important;
+        position: relative;
+        color: #FFFFFF !important;
+    }
+    .btn-fixed-call .txt .ico-wsp {
+        display: flex !important;
+    }
+}
+.btn-fixed-call .txt .ico-wsp {
+    background-color: #26A73A;
+    padding: 0;
+    border-radius: 50%;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+}
+.btn-fixed-call .txt .ico-wsp svg {
+    display: block;
+}
+.btn-fixed-call a .img .off .cont-off {
+    background-color: #26A73A !important;
 }
 
 /*# sourceMappingURL=cmln-style.css.map */

@@ -8,31 +8,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Berlitz Perú - Grupales</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon-32x32.png">
-    <style>
-        .jm-loadingpage {
-            position: fixed;
-            left: 0px;
-            top: 0px;
-            width: 100%;
-            height: 100%;
-            z-index: 999999999;
-            background-color: #004FEF;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding-left: 50px;
-            padding-right: 50px;
-        }
-
-        .jm-loadingpage table {
-            text-align: center;
-        }
-    </style>
-
     <link href="assets/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/revolution/navigation.min.css">
     <link rel="stylesheet" href="assets/css/revolution/settings.min.css">
-    <link rel="stylesheet" href="assets/css/cmln-style.css?v=202612">
+    <link rel="stylesheet" href="assets/css/cmln-style.css?v=202618">
     <link rel="stylesheet" href="assets/css/animacion.css">
     <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.5.1/css/all.css">
     <link rel="stylesheet" href="assets/fontawesome-free-7.2.0-web/css/all.css">
@@ -165,7 +144,7 @@
     <!-- Banner Principal -->
     <div class="container-fluid" id="banner_top">
         <div class="row">
-            <div class="col-md-12" style="padding:0px">
+            <div class="col-md-12">
                 <!-- Banner principal maquetado (tablet/desktop) -->
                 <section class="banner_grp d-none d-md-block">
                     <div class="banner_grp__lienzo">
@@ -289,7 +268,7 @@
     </a>
 
 
-    <div class="barra_inferior_banner2" style="background-color: #004FEF;">
+    <div class="barra_inferior_banner2">
         <div class="reveal_div reveal reveal_scale_2 hablalo_wrap">
             <span class="hablalo_nube">Háblalo</span>
             <span class="hablalo_texto">con el</span>
@@ -344,6 +323,9 @@
     <!-- END MENU -->
 
 
+
+    <!-- LAYOUT: contenido + formulario lateral (desktop) -->
+    <div class="layout_form">
 
     <!-- FORM -->
     <div class="seccion_formulario reveal reveal_down_6 reveal_on_load" id="form_principal">
@@ -464,6 +446,8 @@
 
     </div>
     <!-- END FORM -->
+
+    <div class="layout_form__main">
 
 
 
@@ -973,6 +957,10 @@
     <!-- END METODO -->
 
 
+
+    </div>
+    </div>
+    <!-- END LAYOUT -->
 
     <!-- BeGlobal -->
 
@@ -1558,48 +1546,6 @@
         <i class="fa-regular fa-message-captions"></i>
     </div>
 
-    <style>
-        @media (min-width: 601px) {
-            .btn-fixed-call {
-                display: none !important;
-            }
-        }
-
-        @media only screen and (max-width: 600px) {
-            .btn-fixed-call a .txt {
-                padding-right: 52px !important;
-                position: relative;
-                color: #FFFFFF !important;
-            }
-
-            .btn-fixed-call .txt .ico-wsp {
-                display: flex !important;
-            }
-        }
-
-        .btn-fixed-call .txt .ico-wsp {
-            background-color: #26A73A;
-            padding: 0;
-            border-radius: 50%;
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 30px;
-            height: 30px;
-            align-items: center;
-            justify-content: center;
-            line-height: 0;
-        }
-
-        .btn-fixed-call .txt .ico-wsp svg {
-            display: block;
-        }
-
-        .btn-fixed-call a .img .off .cont-off {
-            background-color: #26A73A !important;
-        }
-    </style>
     <div class="btn-fixed-call">
         <a href="javascript:click_section('seccion_formulario')">
             <div class="img">
