@@ -4,7 +4,7 @@ $color_azul_oscuro: #00287A;
 .seccion_facts {
     position: relative;
     background: #ffffff;
-    border-top: 3px solid $color_celeste;
+    // border-top: 3px solid $color_celeste; (quitado: se cortaba en la columna del formulario)
     padding: 18px 0;
     overflow: hidden;
     height: 230px;
